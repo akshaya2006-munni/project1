@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop thoughtfully with SmartCart. Discover everyday essentials, tech, fashion and more.">
+  <title>SmartCart — Shop smarter, live better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little something extra: enjoy <strong>free shipping</strong> on orders over $75</div>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="SmartCart home"><span class="brand-mark">S</span> smartcart<span class="brand-dot">.</span></a>
+      <button class="mobile-menu-button icon-button" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#products">Products</a><a href="#categories">Categories</a><a href="#about">About us</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button account-button" id="accountButton" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.2-5.3 7-5.3s6.4 1.9 7 5.3"/></svg><span class="account-label">Account</span></button>
+        <button class="icon-button cart-button" id="cartButton" aria-label="Open shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-label">Cart</span><span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="container hero-content">
+        <p class="eyebrow"><span></span> GOOD FINDS, GREAT FEELING</p>
+        <h1>Everyday finds.<br><em>Extraordinary</em> living.</h1>
+        <p class="hero-copy">A better kind of shopping starts here. Find the things you love, all in one place.</p>
+        <a href="#products" class="button button-dark">Explore the collection <span>↗</span></a>
+        <div class="hero-note"><div class="avatar-stack"><span>J</span><span>M</span><span>A</span></div><span>Loved by <strong>2,400+</strong> happy shoppers</span></div>
+      </div>
+      <div class="hero-badge"><span>✦</span><strong>Good things<br>are in store</strong></div>
+    </section>
+
+    <section class="trust-strip container" aria-label="Shopping benefits">
+      <div><span class="trust-icon">✳</span><span><strong>Thoughtfully picked</strong><small>Quality you can feel</small></span></div>
+      <div><span class="trust-icon">↗</span><span><strong>Quick delivery</strong><small>At your door in a flash</small></span></div>
+      <div><span class="trust-icon">♡</span><span><strong>Here to help</strong><small>Real people, real support</small></span></div>
+      <div><span class="trust-icon">↺</span><span><strong>Easy returns</strong><small>30 days to decide</small></span></div>
+    </section>
+
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">A LITTLE BIT OF EVERYTHING</p><h2>Shop by category</h2></div>
+          <p>Good stuff for every side of you.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading products-heading">
+          <div><p class="eyebrow">THE GOOD STUFF</p><h2>Find your new favorite</h2></div>
+          <p>Useful, lovely, and just a little bit special.</p>
+        </div>
+        <div class="product-controls">
+          <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Search for something lovely..." aria-label="Search products"></label>
+          <div class="filter-controls">
+            <label class="select-wrap"><span class="sr-only">Filter by category</span><select id="categoryFilter"><option value="all">All categories</option></select></label>
+            <label class="select-wrap"><span class="sr-only">Sort products</span><select id="sortFilter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No finds this time</h3><p>Try a different search or category.</p><button class="button button-outline" id="clearFilters">Clear filters</button></div>
+      </div>
+    </section>
+
+    <section class="editorial">
+      <div class="editorial-photo"></div>
+      <div class="editorial-copy"><p class="eyebrow">A MORE THOUGHTFUL CART</p><h2>Little things.<br>Big <em>difference.</em></h2><p>We believe the things you bring into your life should make it a little brighter. That’s why we look for quality, thoughtful design, and the details that make the everyday feel special.</p><a href="#about" class="text-link">Get to know us <span>↗</span></a></div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-inner"><div><p class="eyebrow">A NOTE FROM US</p><h2>Good things in your inbox.</h2><p>New finds, little inspirations, and 10% off your first order.</p></div><form id="newsletterForm" class="newsletter-form"><label class="sr-only" for="newsletterEmail">Your email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button type="submit" class="button button-dark">Count me in <span>↗</span></button></form></div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-inner"><p class="eyebrow">HELLO, WE’RE SMARTCART</p><h2>Shopping should feel<br><em>good. Full stop.</em></h2><p>SmartCart is your happy place for everyday essentials and little luxuries. We bring together considered picks from across the things you love—so finding something wonderful is always simple.</p><a href="#products" class="text-link">See what’s in store <span>↗</span></a></div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-inner"><div><p class="eyebrow">WE’RE ALL EARS</p><h2>Can we help<br><em>with anything?</em></h2><p>Questions, kind words, or just want to say hello? Drop us a note and our friendly team will be in touch.</p><div class="contact-detail"><span>✉</span> hello@smartcart.example</div></div>
+        <form class="contact-form" id="contactForm"><label for="contactName">Your name</label><input id="contactName" name="name" type="text" placeholder="How should we call you?" required minlength="2"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" placeholder="you@example.com" required><label for="contactMessage">Your message</label><textarea id="contactMessage" name="message" rows="4" placeholder="Tell us what’s on your mind..." required minlength="5"></textarea><button type="submit" class="button button-dark">Send your note <span>↗</span></button></form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-main"><div><a class="brand footer-brand" href="#home"><span class="brand-mark">S</span> smartcart<span class="brand-dot">.</span></a><p>Good finds for the life you love.</p></div><div class="footer-links"><a href="#products">Shop all</a><a href="#categories">Categories</a><a href="#about">Our story</a><a href="#contact">Get in touch</a></div><a href="#home" class="back-top">Back to top ↑</a></div><div class="container footer-bottom"><span>© <span id="currentYear"></span> SmartCart. Made for everyday living.</span><span>Thoughtful finds, happy hearts <b>♥</b></span></div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close icon-button" id="modalClose" aria-label="Close dialog">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+</body>
+</html>
